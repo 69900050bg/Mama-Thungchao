@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weirdest Food of the World</title>
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="main-body" class="site-container"
+    style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0 auto; max-width: 800px; padding: 2rem 1rem; text-align: center; box-sizing: border-box;">
+
+    <h1 id="page-title" class="main-heading">Weirdest Food of the World</h1>
+
+    <p id="intro-paragraph" class="content-description" style="max-width: 650px;">
+        Across the globe, diverse culinary traditions feature dishes that may seem unusual or unexpected to outsiders.
+        Below is a list of some of the most notable unique foods enjoyed in various cultures.
+    </p>
+
+    <ul id="food-list" class="food-items-list"
+        style="text-align: left; max-width: 600px; width: 100%; margin: 1.5rem auto; padding-left: 1.5rem;">
+        <li id="food-balut" class="food-item">Balut (Philippines) - A fertilized duck embryo boiled and eaten directly
+            from the shell.</li>
+        <li id="food-surstromming" class="food-item">Surströmming (Sweden) - Fermented Baltic Sea herring famous for its
+            extremely strong aroma.</li>
+        <li id="food-century-egg" class="food-item">Century Egg (China) - An egg preserved in a mixture of clay, ash,
+            salt, and quicklime for weeks or months.</li>
+        <li id="food-casu-martzu" class="food-item">Casu Martzu (Italy) - A traditional Sardinian sheep's milk cheese
+            containing live insect larvae.</li>
+        <li id="food-hakarl" class="food-item">Hákarl (Iceland) - Cured and dried Greenland shark meat subjected to a
+            traditional fermentation process.</li>
+    </ul>
+
+    <!-- Shuffle Button with Inline Styling -->
+    <button id="shuffle-btn" style="
+            display: block; 
+            margin: 2rem auto 0; 
+            padding: 0.8rem 1.8rem; 
+            background: rgba(227, 187, 107, 0.15); 
+            color: #f5e2b3; 
+            border: 1px solid #e3bb6b; 
+            border-radius: 25px; 
+            font-family: 'Cinzel', serif; 
+            font-size: 1rem; 
+            letter-spacing: 1px;
+            cursor: pointer; 
+            box-shadow: 0 0 10px rgba(227, 187, 107, 0.2);
+            outline: none;
+        " onclick="shuffleFoods()">
+        🔮 Shuffle Cosmic Delicacies
+    </button>
+
+    <!-- JavaScript to Shuffle List Items -->
+    <script>
+        function shuffleFoods() {
+            const list = document.getElementById('food-list');
+            const items = Array.from(list.children);
+
+            // Fisher-Yates Shuffle Algorithm
+            for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [items[i], items[j]] = [items[j], items[i]];
+            }
+
+            // Re-append items in new random order
+            items.forEach(item => list.appendChild(item));
+        }
+    </script>
+
+</body>
+
+</html>
